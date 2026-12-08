@@ -43,7 +43,7 @@ function App() {
 
         <style dangerouslySetInnerHTML={{ __html: `
           .app {
-            overflow-x: hidden;
+            overflow-x: clip;
           }
           html {
             scroll-behavior: smooth;
