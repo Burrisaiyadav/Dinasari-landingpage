@@ -1070,12 +1070,12 @@ const InvestorPage = () => {
         .investor-moss-page {
           --ink: var(--text-main, #1A1C19);
           --ink2: var(--text-muted, #5C6259);
-          --mist: #e7ebe8;
+          --mist: var(--background, #F9FBF9);
           --paper: var(--background, #F9FBF9);
           --lime: var(--primary, #1F8A3D);
-          --lime2: var(--primary-light, #2BAE4F);
-          --glass: rgba(244,247,243,.16);
-          --line: rgba(255,255,255,.28);
+          --lime2: var(--primary-dark, #15662D);
+          --glass: rgba(255,255,255,.7);
+          --line: rgba(31,138,61,.15);
           --sans: 'Outfit', sans-serif;
           --mono: 'Outfit', sans-serif;
           background: var(--mist);
@@ -1549,8 +1549,8 @@ const InvestorPage = () => {
           width: 250px;
           padding: 20px;
           border-radius: 24px;
-          background: rgba(21,102,45,.55);
-          border: 1px solid rgba(255,255,255,.26);
+          background: rgba(31, 138, 61, 0.78);
+          border: 1px solid rgba(255,255,255,.28);
           backdrop-filter: blur(16px) saturate(1.2);
           color: #fff;
         }
@@ -1694,7 +1694,7 @@ const InvestorPage = () => {
           height: 440px;
           border-radius: 24px;
           overflow: hidden;
-          background: #15662D;
+          background: var(--primary-dark, #15662D);
           color: #fff;
           transition: transform .25s ease-out;
         }
@@ -1708,7 +1708,7 @@ const InvestorPage = () => {
         .sol-card-ov {
           position: absolute;
           inset: 0;
-          background: linear-gradient(180deg, rgba(16,41,26,.48), transparent 35%, transparent 55%, rgba(16,41,26,.82));
+          background: linear-gradient(180deg, rgba(21,102,45,.42), transparent 35%, transparent 55%, rgba(21,102,45,.86));
         }
         .sol-card-top {
           position: absolute;

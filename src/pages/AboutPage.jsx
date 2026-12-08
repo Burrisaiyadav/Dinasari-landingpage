@@ -253,7 +253,7 @@ const AboutPage = () => {
         /* Hero */
         .about-hero {
           padding: 130px 0 96px;
-          background: linear-gradient(180deg, #dfe6e1 0%, #eef3ef 58%, #F9FBF9 100%);
+          background: linear-gradient(180deg, rgba(31, 138, 61, 0.08) 0%, rgba(43, 174, 79, 0.04) 55%, var(--background, #F9FBF9) 100%);
           position: relative;
           overflow: hidden;
         }
@@ -386,7 +386,7 @@ const AboutPage = () => {
         .ah-photo-ov {
           position: absolute;
           inset: 0;
-          background: linear-gradient(180deg, transparent 45%, rgba(16,41,26,.78) 100%);
+          background: linear-gradient(180deg, transparent 45%, rgba(21,102,45,.82) 100%);
         }
 
         .ah-hud-card {
@@ -396,7 +396,7 @@ const AboutPage = () => {
           bottom: 20px;
           padding: 16px 18px;
           border-radius: 16px;
-          background: rgba(21,102,45,.56);
+          background: rgba(31,138,61,.78);
           border: 1px solid rgba(255,255,255,.26);
           backdrop-filter: blur(14px);
           color: #ffffff;
@@ -457,9 +457,9 @@ const AboutPage = () => {
         }
 
         .mv-mission {
-          background: linear-gradient(145deg, #15662D 0%, #0e3f1d 100%);
+          background: linear-gradient(135deg, var(--primary, #1F8A3D) 0%, var(--primary-dark, #15662D) 100%);
           color: #ffffff;
-          box-shadow: 0 24px 55px rgba(21,102,45,.22);
+          box-shadow: 0 24px 55px rgba(31,138,61,.22);
         }
 
         .mv-vision {
@@ -639,10 +639,10 @@ const AboutPage = () => {
         }
 
         .values-panel {
-          background: linear-gradient(135deg, #10291a 0%, #15662D 100%);
+          background: linear-gradient(135deg, var(--primary, #1F8A3D) 0%, var(--primary-dark, #15662D) 100%);
           border-radius: 36px;
           padding: 54px 48px;
-          box-shadow: 0 30px 70px rgba(16,41,26,.16);
+          box-shadow: 0 30px 70px rgba(31,138,61,.18);
         }
 
         .values-grid {
