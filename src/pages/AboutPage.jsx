@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { Target, Eye, Users, Award, ShieldCheck, Heart } from 'lucide-react';
 import founderImg from '../assets/team/founder.jpg';
 import cofounderImg from '../assets/team/cofounder.jpg';
+import cardFarmerImg from '../assets/investors/card-farmer.jpg';
+import cardWorkerImg from '../assets/investors/card-worker.jpg';
 import SEO from '../components/SEO';
 
 const AboutPage = () => {
@@ -35,17 +37,52 @@ const AboutPage = () => {
       />
       {/* Hero Section */}
       <section className="about-hero">
-        <div className="container">
+        <div className="about-mist" />
+        <div className="container about-hero-grid">
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, ease: [0.2, 0.8, 0.2, 1] }}
             className="hero-content"
           >
             <span className="badge">Our Journey</span>
             <h1>Revolutionizing Rural <span className="text-gradient">Commerce</span></h1>
-            <p>Dinasari Agritech is more than a platform; it's a movement to empower the backbone of India—our farmers and rural workers.</p>
+            <p className="about-hero-sub">
+              Dinasari Agritech is more than a platform; it&apos;s a movement to empower the backbone of India—our farmers and rural workers.
+            </p>
+            <div className="about-hero-metrics">
+              <div className="ah-metric">
+                <strong>50,000+</strong>
+                <span>Farmers</span>
+              </div>
+              <div className="ah-metric">
+                <strong>1,200+</strong>
+                <span>Villages</span>
+              </div>
+              <div className="ah-metric">
+                <strong>100%</strong>
+                <span>Rural Focus</span>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 24 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.12, ease: [0.2, 0.8, 0.2, 1] }}
+            className="about-hero-visual"
+          >
+            <div className="ah-photo-main">
+              <img src={cardFarmerImg} alt="Indian farmer in lush green field" />
+              <div className="ah-photo-ov" />
+              <div className="ah-hud-card">
+                <span className="ah-hud-chip">DINASARI AGRITECH</span>
+                <p>Connecting traditional wisdom with modern innovation.</p>
+              </div>
+            </div>
+            <div className="ah-photo-float">
+              <img src={cardWorkerImg} alt="Rural agricultural workers" />
+            </div>
           </motion.div>
         </div>
       </section>
@@ -134,53 +171,193 @@ const AboutPage = () => {
         }
 
         .about-hero {
-          padding: 120px 0 80px;
-          background: linear-gradient(135deg, #0a2a16 0%, #15662D 100%);
-          color: white;
-          text-align: center;
+          padding: 130px 0 96px;
+          background: linear-gradient(180deg, #dfe6e1 0%, #eef3ef 58%, #F9FBF9 100%);
+          color: var(--text-main);
           position: relative;
           overflow: hidden;
         }
 
-        .about-hero::before {
-          content: '';
+        .about-mist {
           position: absolute;
-          top: 0; left: 0; right: 0; bottom: 0;
-          background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2000&auto=format&fit=crop') center/cover;
-          opacity: 0.1;
-          z-index: 0;
+          inset: -10%;
+          pointer-events: none;
+          background:
+            radial-gradient(42% 32% at 18% 75%, rgba(255,255,255,.65), transparent 70%),
+            radial-gradient(36% 28% at 84% 24%, rgba(31,138,61,.08), transparent 70%);
+          animation: aboutMistDrift 16s ease-in-out infinite alternate;
+        }
+
+        @keyframes aboutMistDrift {
+          to { transform: translate3d(3%, -2%, 0); }
+        }
+
+        .about-hero-grid {
+          position: relative;
+          z-index: 1;
+          display: grid;
+          grid-template-columns: 1.1fr 0.9fr;
+          gap: 56px;
+          align-items: center;
         }
 
         .hero-content {
-          position: relative;
-          z-index: 1;
-          max-width: 800px;
-          margin: 0 auto;
+          text-align: left;
+          max-width: 620px;
         }
 
         .badge {
           display: inline-block;
           padding: 6px 16px;
-          background: rgba(43, 174, 79, 0.2);
-          border: 1px solid rgba(43, 174, 79, 0.3);
+          background: var(--primary);
           border-radius: 50px;
-          color: var(--primary-light);
-          font-weight: 600;
-          font-size: 14px;
-          margin-bottom: 24px;
+          color: #ffffff;
+          font-weight: 700;
+          font-size: 12px;
+          letter-spacing: .1em;
+          text-transform: uppercase;
+          margin-bottom: 22px;
         }
 
         .about-hero h1 {
-          font-size: clamp(2.5rem, 5vw, 4rem);
-          margin-bottom: 24px;
+          font-size: clamp(2.6rem, 4.8vw, 4.3rem);
+          font-weight: 800;
+          letter-spacing: -.035em;
+          margin-bottom: 22px;
+          line-height: 1.04;
+          color: var(--text-main);
+        }
+
+        .about-hero-sub {
+          font-size: 1.15rem;
+          color: var(--text-muted);
+          line-height: 1.6;
+          padding-left: 16px;
+          border-left: 2px solid var(--primary);
+          margin-bottom: 34px;
+        }
+
+        .about-hero-metrics {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 14px;
+        }
+
+        .ah-metric {
+          background: rgba(255,255,255,.78);
+          border: 1px solid rgba(31,138,61,.14);
+          backdrop-filter: blur(10px);
+          border-radius: 16px;
+          padding: 14px 20px;
+          display: flex;
+          flex-direction: column;
+          min-width: 126px;
+        }
+
+        .ah-metric strong {
+          font-size: 1.55rem;
+          font-weight: 800;
+          color: var(--primary);
           line-height: 1.1;
         }
 
-        .about-hero p {
-          font-size: 1.2rem;
-          color: rgba(255, 255, 255, 0.8);
-          max-width: 600px;
-          margin: 0 auto;
+        .ah-metric span {
+          font-size: 12px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: .08em;
+          color: var(--text-muted);
+          margin-top: 4px;
+        }
+
+        .about-hero-visual {
+          position: relative;
+          padding-bottom: 28px;
+          padding-right: 16px;
+        }
+
+        .ah-photo-main {
+          position: relative;
+          height: 440px;
+          border-radius: 28px;
+          overflow: hidden;
+          box-shadow: 0 30px 70px rgba(16,41,26,.16);
+          border: 1px solid rgba(255,255,255,.65);
+        }
+
+        .ah-photo-main img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 1s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .ah-photo-main:hover img {
+          transform: scale(1.04);
+        }
+
+        .ah-photo-ov {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(180deg, transparent 45%, rgba(16,41,26,.78) 100%);
+        }
+
+        .ah-hud-card {
+          position: absolute;
+          left: 20px;
+          right: 20px;
+          bottom: 20px;
+          padding: 16px 18px;
+          border-radius: 16px;
+          background: rgba(21,102,45,.52);
+          border: 1px solid rgba(255,255,255,.26);
+          backdrop-filter: blur(14px);
+          color: #ffffff;
+        }
+
+        .ah-hud-chip {
+          display: inline-block;
+          background: var(--primary);
+          color: #ffffff;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: .12em;
+          padding: 3px 10px;
+          border-radius: 50px;
+          margin-bottom: 6px;
+        }
+
+        .ah-hud-card p {
+          font-size: 14px;
+          line-height: 1.4;
+          color: rgba(255,255,255,.92);
+          margin: 0;
+        }
+
+        .ah-photo-float {
+          position: absolute;
+          right: 0;
+          top: -18px;
+          width: 148px;
+          height: 170px;
+          border-radius: 20px;
+          overflow: hidden;
+          border: 4px solid #ffffff;
+          box-shadow: 0 20px 45px rgba(16,41,26,.2);
+        }
+
+        .ah-photo-float img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        @media (max-width: 900px) {
+          .about-hero { padding: 112px 0 70px; }
+          .about-hero-grid { grid-template-columns: 1fr; gap: 38px; }
+          .ah-photo-main { height: 340px; }
+          .ah-photo-float { width: 112px; height: 130px; top: -12px; }
         }
 
         .grid-2 {

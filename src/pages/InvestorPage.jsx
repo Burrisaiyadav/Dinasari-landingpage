@@ -4,6 +4,9 @@ import { ArrowRight, Calendar, X, Send } from 'lucide-react';
 import { db } from '../services/mockDb';
 import founderImg from '../assets/team/founder.jpg';
 import cofounderImg from '../assets/team/cofounder.jpg';
+import cardFarmerImg from '../assets/investors/card-farmer.jpg';
+import cardWorkerImg from '../assets/investors/card-worker.jpg';
+import cardMachinesImg from '../assets/investors/card-machines.jpg';
 import SEO from '../components/SEO';
 
 const ASSETS = {
@@ -51,25 +54,25 @@ const SOLUTION_CARDS = [
     tag: '[Total Market (TAM)]',
     title: '$150B+\nAgricultural Services',
     body: 'Indian Agricultural services market size.',
-    bg: ASSETS.cardLandscape,
-    pos: '22% 70%',
-    size: '260%',
+    bg: cardFarmerImg,
+    pos: 'center center',
+    size: 'cover',
   },
   {
     tag: '[Serviceable (SAM)]',
     title: '$45B\nRural Commerce',
     body: 'Digitalization of rural commerce & labor.',
-    bg: ASSETS.cardIsland,
-    pos: '50% 50%',
-    size: '190%',
+    bg: cardWorkerImg,
+    pos: 'center center',
+    size: 'cover',
   },
   {
     tag: '[Our Target (SOM)]',
     title: '$12B\n5-Year Horizon',
     body: 'Our projected reach in 5 years.',
-    bg: ASSETS.cardLandscape,
-    pos: '62% 30%',
-    size: '230%',
+    bg: cardMachinesImg,
+    pos: 'center center',
+    size: 'cover',
   },
 ];
 
@@ -1814,11 +1817,11 @@ const InvestorPage = () => {
           border-radius: 50%;
           background: #c8d2cb;
         }
-        .rm-dot.done { background: var(--lime2); box-shadow: 0 0 0 4px rgba(198,243,92,.35); }
+        .rm-dot.done { background: var(--lime); box-shadow: 0 0 0 4px rgba(31,138,61,.2); }
         .rm-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 3px; }
-        .rm-year { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--ink); }
-        .rm-status { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #6a7a6f; }
-        .rm-task { font-size: 16px; font-weight: 500; color: var(--ink); }
+        .rm-year { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--lime); }
+        .rm-status { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); }
+        .rm-task { font-size: 17px; font-weight: 700; color: var(--ink); }
 
         .founders-row {
           display: flex;
@@ -1827,9 +1830,9 @@ const InvestorPage = () => {
         }
         .founder-card {
           background: var(--paper);
-          border: 1px solid #e0e5e0;
-          border-radius: 12px;
-          padding: 20px;
+          border: 1px solid rgba(31,138,61,.12);
+          border-radius: 24px;
+          padding: 24px;
           flex: 1;
           text-align: center;
         }
@@ -1839,9 +1842,9 @@ const InvestorPage = () => {
           border-radius: 50%;
           object-fit: cover;
           margin-bottom: 14px;
-          border: 2px solid var(--lime2);
+          border: 3px solid var(--lime2);
         }
-        .founder-card h4 { font-size: 18px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+        .founder-card h4 { font-size: 19px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
         .founder-card span { color: #6a7a6f; }
         .team-quote {
           margin-top: 28px;
@@ -1911,8 +1914,8 @@ const InvestorPage = () => {
         .success-icon {
           width: 68px;
           height: 68px;
-          background: rgba(198,243,92,.35);
-          color: var(--ink);
+          background: rgba(31,138,61,.1);
+          color: var(--lime);
           border-radius: 50%;
           display: flex;
           align-items: center;
